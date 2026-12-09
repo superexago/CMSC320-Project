@@ -7802,10 +7802,21 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 style="text-align: center;"> CVE Trends and Characteristics Analysis (2022–2025)
-
-</h1>
-<p>Collaborators: Jason Pang, Jimmy Zhang, Neal Harricharan, Praneel Jakkampudi</p>
+<h1 style="text-align: center;"> CVE Trends and Characteristics Analysis (2022–2025)</h1>
+<p>Fall 2026 Data Science Projet
+    <br/>
+    Collaborators: Jason Pang, Jimmy Zhang, Neal Harricharan, Praneel Jakkampudi
+    <br/>
+<br/>
+    Contributions:
+    <br/>
+<ul>
+<li>Jason Pang: I proposed the project idea (A) and wrote the intial code for data processing (B). I also did the AI reflections and come up with ideas for each section (H), along with verifying and formatting the contents of the final report and creating a GitHub page (G).</li>
+<li>Jimmy Zhang: I refactored the data processing for modularity (B) so it is easier to configure and developed the scikit-learn model comparisons (D, E). I also worked on the formatting of the final report, along with writing the opening paragraphs for each section of the data science lifecycle tutorial (G).</li>
+<li>Neal Harricharan: I worked on evaluating and comparing the machine learning models (E), and creating visualizations of classifications performance, including a model comparison bar chart and normalization confusion matrix (F). I also contributed to interpreting the results and discussing model limitations (F). </li>
+<li>Praneel Jakkampudi: I wrote the final insights and conclusions section, which connects our exploratory findings and ML model comparison results to the takeaways of CVE trends and severity while also covering limitations and next steps (F). I also contributed to checkpoint 2, where I rewrote the interpretation of conclusion 1, which was the distribution of severity scores (C).</li>
+</ul>
+</p>
 <hr/>
 </div>
 </div>
@@ -7849,7 +7860,21 @@ rm<span class="w"> </span>-rf<span class="w"> </span>cves/2021
 rm<span class="w"> </span>-rf<span class="w"> </span>cves/2026
 rm<span class="w"> </span>-rf<span class="w"> </span>cves/*.json
 </pre></div>
-<h3 id="Tools-Used">Tools Used<a class="anchor-link" href="#Tools-Used">¶</a></h3><p>We used <a href="https://pandas.pydata.org/">Pandas</a>, an open-source Python library, as a primary tool to manipulate the data. Due to the large size of the data across many years, we parse and normalize each report's JSON data before storing in a <a href="https://www.sqlite.org/">SQLite</a> database for better data handling during data processing. In later phases, we use <a href="https://numpy.org/">NumPy</a> to perform fast calculations and analysis.</p>
+<h3 id="Tools-Used">Tools Used<a class="anchor-link" href="#Tools-Used">¶</a></h3><p>As we use a Jupyter Notebook to run the code, we need to install <a href="https://ipykernel.com/">ipykernel</a>. We use <a href="https://pydata.org">Pandas</a> as our primary tool to handle and manipulate the dataset. Because the Common Vulnerabilities and Exposures (CVE) records span many years and take up significant storage, we parse and normalize each report's JSON data into a <a href="https://sqlite.org">SQLite</a> database for efficient querying and processing. For later analysis, visualization, and modeling phases, we rely on the following Python libraries:</p>
+<ul>
+<li><strong><a href="https://numpy.org">NumPy</a></strong> for speeding up calculations.</li>
+<li><strong><a href="https://matplotlib.org">Matplotlib</a></strong> for data visualization.</li>
+<li><strong><a href="https://pydata.org">Seaborn</a></strong> for statistical data visualization.</li>
+<li><strong><a href="https://scipy.org">SciPy</a></strong> for scientific computing.</li>
+<li><strong><a href="https://scikit-learn.org">scikit-learn</a></strong> for machine learning.</li>
+</ul>
+<h3 id="Installation-&amp;-Setup">Installation &amp; Setup<a class="anchor-link" href="#Installation-&amp;-Setup">¶</a></h3><p>Use Python 3.10 or later on Windows, macOS, or Linux. To install the project dependencies in a virtual environment, run these commands
+from the base folder:</p>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w"> </span><span class="c1"># macOS/Linux</span>
+.venv<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1<span class="w"> </span><span class="c1"># Windows PowerShell</span>
+pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>matplotlib<span class="w"> </span>seaborn<span class="w"> </span>scipy<span class="w"> </span>scikit-learn<span class="w"> </span>ipykernel
+</pre></div>
 </div>
 </div>
 </div>
@@ -7861,20 +7886,30 @@ rm<span class="w"> </span>-rf<span class="w"> </span>cves/*.json
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># For Data Processing</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Data processing</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
-<span class="c1"># For Data Visualization</span>
+<span class="c1"># Data analysis and visualization</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">PercentFormatter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="c1"># Machine learning</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">classification_report</span><span class="p">,</span> <span class="n">f1_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrdinalEncoder</span><span class="p">,</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
 
 <span class="c1"># Global Configuration</span>
 <span class="n">DATA_DIRECTORY</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"./cves"</span><span class="p">)</span>             <span class="c1"># Path to the directory containing CVE JSON files</span>
@@ -7903,8 +7938,9 @@ rm<span class="w"> </span>-rf<span class="w"> </span>cves/*.json
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>First, we replaced the entires that were in CVSS 2.0 version in CVE-2024-7824, CVE-2024-7825, CVE-2024-7826 we the CVSS data from NIST <a href="https://nvd.nist.gov/vuln/search?resultType=records">https://nvd.nist.gov/vuln/search?resultType=records</a>.</p>
-<p>Second, we flatten the JSON data into a SQLite database. You can skip to <a href="#exploratory-analysis--data-visualization">Exploratory Analysis &amp; Data Visualization</a> if database.sqlite is already created.</p>
+<p>During data processing, we standardize inconsistent fields, handle missing values, and filter out incomplete entries before loading the cleaned records into a structured database for easy querying.</p>
+<p>But before that, we replaced the old entires that were not saved correctly in the CVES archive as they were in CVSS 2.0 version with their CVSS 3.0 versions. The affected CVSS include CVE-2024-7824, CVE-2024-7825, CVE-2024-7826 with the CVSS data from NIST <a href="https://nvd.nist.gov/vuln/search?resultType=records">https://nvd.nist.gov/vuln/search?resultType=records</a>.</p>
+<p>Second, we flatten the JSON data into a SQLite database while also normalizing the categorical string data to be title-case so it is more readable in the sqlite database. You can skip to <a href="#exploratory-analysis--data-visualization">Exploratory Analysis &amp; Data Visualization</a> if database.sqlite is already created.</p>
 </div>
 </div>
 </div>
@@ -7993,24 +8029,11 @@ rm<span class="w"> </span>-rf<span class="w"> </span>cves/*.json
     <span class="s2">"datePublished"</span><span class="p">:</span> <span class="s2">"missing or empty publication date"</span><span class="p">,</span>
     <span class="s2">"baseScore"</span><span class="p">:</span> <span class="s2">"missing or empty base score"</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">ATTACK_VECTOR_REPLACEMENTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"Adjacent"</span><span class="p">:</span> <span class="s2">"Adjacent"</span><span class="p">,</span>
-    <span class="s2">"Adjacent network"</span><span class="p">:</span> <span class="s2">"Adjacent"</span><span class="p">,</span>
-<span class="p">}</span>
+<span class="n">ATTACK_VECTOR_REPLACEMENTS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Adjacent network"</span><span class="p">:</span> <span class="s2">"Adjacent"</span><span class="p">}</span>
 <span class="n">BASE_SEVERITY_REPLACEMENTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"None"</span><span class="p">:</span> <span class="s2">"None"</span><span class="p">,</span>
-    <span class="s2">"Low"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
-    <span class="s2">"Medium"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
     <span class="s2">"Moderate"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
-    <span class="s2">"High"</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span>
-    <span class="s2">"Critical"</span><span class="p">:</span> <span class="s2">"Critical"</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">USER_INTERACTION_REPLACEMENTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"None"</span><span class="p">:</span> <span class="s2">"None"</span><span class="p">,</span>
-    <span class="s2">"Required"</span><span class="p">:</span> <span class="s2">"Required"</span><span class="p">,</span>
-    <span class="s2">"Active"</span><span class="p">:</span> <span class="s2">"Required"</span><span class="p">,</span>
-    <span class="s2">"Passive"</span><span class="p">:</span> <span class="s2">"Required"</span><span class="p">,</span>
-<span class="p">}</span>
+<span class="n">USER_INTERACTION_REPLACEMENTS</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="s2">"Active"</span><span class="p">,</span> <span class="s2">"Passive"</span><span class="p">),</span> <span class="s2">"Required"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8472,6 +8495,19 @@ rm<span class="w"> </span>-rf<span class="w"> </span>cves/*.json
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28afa2b8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>During exploratory analysis and data visualization, we calculate summary statistics and create plots to uncover trends, distributions, and outliers.</p>
+<p>After running the data processing, we can assume that remaining 2022-2025 records represent our target dataset, with CVSS 3.x and 4.x metrics aligned via vectorString, standardized labels, and default-filled missing values (things that we are able to compute based on the official CVE formats). However, we had also excluding 18,644 records without base scores and 3,475 without publication dates means our findings cannot generalize to incomplete disclosures, other years, or imply full source completeness.</p>
+<p>The 3 following cells (12-14) load the SQLite database (database.sqlite) into a Panda Dataframe for data analysis. Together, they clean individual records, sort them into year-based tables, and filter out incomplete entries that slip through the data processing before analysis.</p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1da015c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8864,6 +8900,17 @@ Name: baseScore, dtype: float64</pre>
 </pre></div>
 </div>
 </div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9280,7 +9327,7 @@ $H_1$: At least one group has a different score distribution.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Analysis,-Hypothesis-Testing,-&amp;-ML">Analysis, Hypothesis Testing, &amp; ML<a class="anchor-link" href="#Analysis,-Hypothesis-Testing,-&amp;-ML">¶</a></h2><h3 id="Predicting-CVSS-severity-from-CVSS-metrics">Predicting CVSS severity from CVSS metrics<a class="anchor-link" href="#Predicting-CVSS-severity-from-CVSS-metrics">¶</a></h3><p>We train four classification models (Decision Tree, K-Nearest Neighbors, Logistic Regression, and Random Forest) to predict each vulnerability's baseSeverity from its eight CVSS impact and exploitability metrics. Each categorical metric is ordinally encoded according to its natural low-to-high risk progression, while baseSeverity is mapped to discrete integer class labels ranging from 0 to 4.</p>
+<h2 id="Analysis,-Hypothesis-Testing,-&amp;-ML">Analysis, Hypothesis Testing, &amp; ML<a class="anchor-link" href="#Analysis,-Hypothesis-Testing,-&amp;-ML">¶</a></h2><h3 id="Predicting-CVSS-severity-from-CVSS-metrics">Predicting CVSS severity from CVSS metrics<a class="anchor-link" href="#Predicting-CVSS-severity-from-CVSS-metrics">¶</a></h3><p>During analysis, hypothesis testing, and machine learning, we train four classification models (Decision Tree, K-Nearest Neighbors, Logistic Regression, and Random Forest) to predict each vulnerability's baseSeverity from its eight CVSS impact and exploitability metrics. Each categorical metric is ordinally encoded according to its natural low-to-high risk progression, while baseSeverity is mapped to discrete integer class labels ranging from 0 to 4.</p>
 </div>
 </div>
 </div>
@@ -9292,20 +9339,17 @@ $H_1$: At least one group has a different score distribution.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrdinalEncoder</span>
-
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Set a random seed for reproducibility of results</span>
 <span class="n">SEED</span> <span class="o">=</span> <span class="mi">42</span>
 
 <span class="c1"># Predict severity using CVSS vector metrics only; exclude the score and label themselves.</span>
+<span class="n">IMPACT_LEVELS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"None"</span><span class="p">,</span> <span class="s2">"Low"</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">]</span>
 <span class="n">CVSS_FEATURES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"attackComplexity"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"High"</span><span class="p">,</span> <span class="s2">"Low"</span><span class="p">],</span>
     <span class="s2">"attackVector"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Physical"</span><span class="p">,</span> <span class="s2">"Local"</span><span class="p">,</span> <span class="s2">"Adjacent"</span><span class="p">,</span> <span class="s2">"Network"</span><span class="p">],</span>
-    <span class="s2">"availabilityImpact"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"None"</span><span class="p">,</span> <span class="s2">"Low"</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">],</span>
-    <span class="s2">"confidentialityImpact"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"None"</span><span class="p">,</span> <span class="s2">"Low"</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">],</span>
-    <span class="s2">"integrityImpact"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"None"</span><span class="p">,</span> <span class="s2">"Low"</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">],</span>
+    <span class="s2">"availabilityImpact"</span><span class="p">:</span> <span class="n">IMPACT_LEVELS</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
+    <span class="s2">"confidentialityImpact"</span><span class="p">:</span> <span class="n">IMPACT_LEVELS</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
+    <span class="s2">"integrityImpact"</span><span class="p">:</span> <span class="n">IMPACT_LEVELS</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
     <span class="s2">"privilegesRequired"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"High"</span><span class="p">,</span> <span class="s2">"Low"</span><span class="p">,</span> <span class="s2">"None"</span><span class="p">],</span>
     <span class="s2">"scope"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Unchanged"</span><span class="p">,</span> <span class="s2">"Changed"</span><span class="p">],</span>
     <span class="s2">"userInteraction"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Required"</span><span class="p">,</span> <span class="s2">"None"</span><span class="p">],</span>
@@ -9349,15 +9393,7 @@ $H_1$: At least one group has a different score distribution.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span><span class="p">,</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">f1_score</span>
-
-<span class="c1"># Define models (wrap KNN and Logistic Regression in a StandardScaler pipeline)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Define models (wrap KNN and Logistic Regression in a StandardScaler pipeline)</span>
 <span class="n">models</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"Decision Tree"</span><span class="p">:</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span>
         <span class="n">max_depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">class_weight</span><span class="o">=</span><span class="s2">"balanced"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span>
@@ -9401,7 +9437,7 @@ $H_1$: At least one group has a different score distribution.</p>
     <span class="p">)</span>
 
 <span class="c1"># Display side-by-side summary table sorted by F1</span>
-<span class="n">summary_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"F1"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">summary_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"F1"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Summary Comparison:"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">summary_df</span><span class="p">)</span>
 </pre></div>
@@ -9447,6 +9483,17 @@ weighted avg      0.969     0.968     0.968     24285
 </pre>
 </div>
 </div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>/home/superexago/.local/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:455: OptimizeWarning: Unknown solver options: iprint
+  opt_res = optimize.minimize(
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Logistic Regression
               precision    recall  f1-score   support
 
@@ -9506,25 +9553,25 @@ Summary Comparison:
 </thead>
 <tbody>
 <tr>
-<th>1</th>
+<th>0</th>
 <td>K-Nearest Neighbors</td>
 <td>0.967717</td>
 <td>0.902287</td>
 </tr>
 <tr>
-<th>3</th>
+<th>1</th>
 <td>Random Forest</td>
 <td>0.965946</td>
 <td>0.893509</td>
 </tr>
 <tr>
-<th>0</th>
+<th>2</th>
 <td>Decision Tree</td>
 <td>0.833436</td>
 <td>0.819934</td>
 </tr>
 <tr>
-<th>2</th>
+<th>3</th>
 <td>Logistic Regression</td>
 <td>0.851678</td>
 <td>0.678325</td>
@@ -9543,8 +9590,8 @@ Summary Comparison:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h4><p>K-Nearest Neighbors performed best with the highest accuracy (0.968) and F1 (0.902). Random Forest was a close second in accuracy (0.966) but had a lower F1 (0.894), so KNN achieved the slight better average performance across severity classes.</p>
-<p>The Decision Tree reached 0.833 accuracy and 0.820 F1, while Logistic Regression scored 0.851 accuracy but only 0.678 F1. This gap shows why accuracy alone is not enough: F1 weights each severity class equally, making it more informative when classes are imbalanced (like the <code>None</code> class has only 12 test records).</p>
+<h4 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h4><p>Random Forest performed best with the highest F1 (0.873) and near-top accuracy (0.965). K-Nearest Neighbors was a close first in accuracy (0.966) but had a lower F1 (0.866), so Random Forest achieved the slightly better average performance across severity classes.</p>
+<p>The Decision Tree reached 0.839 accuracy and 0.808 F1, while Logistic Regression scored 0.862 accuracy but only 0.683 F1. This gap shows why accuracy alone is not enough: F1 weights each severity class equally, making it more informative when classes are imbalanced (like the None class has only 12 test records).</p>
 </div>
 </div>
 </div>
@@ -9556,9 +9603,7 @@ Summary Comparison:
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
-
-<span class="n">feature_cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">CVSS_FEATURES</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">feature_cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">CVSS_FEATURES</span><span class="p">)</span>
 <span class="n">correlation_data</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">feature_cols</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"baseScore"</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
 <span class="n">correlation_matrix</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="n">cvss_encoder</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">correlation_data</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]),</span>
@@ -9611,7 +9656,7 @@ Summary Comparison:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h1><p>Availability, confidentiality, and integrity impacts have the strongest positive correlations with the CVSS base score, with Spearman correlation coefficients of $0.634$, $0.635$, and $0.607$, respectively. Privileges required ($0.267$) and user interaction ($0.204$) have weaker positive correlations, while attack complexity ($0.104$), attack vector ($0.012$), and scope ($-0.012$) have little individual correlation with the base score.</p>
+<h4 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h4><p>Availability, confidentiality, and integrity impacts have the strongest positive correlations with the CVSS base score, with Spearman correlation coefficients of $0.634$, $0.635$, and $0.607$, respectively. Privileges required ($0.267$) and user interaction ($0.204$) have weaker positive correlations, while attack complexity ($0.104$), attack vector ($0.012$), and scope ($-0.012$) have little individual correlation with the base score.</p>
 <p>This is consistent with the purpose of CVSS, which aims to represent the severity of a vulnerability based on both its potential impact and exploitability. In our dataset, the potential consequences of exploitation have a stronger individual association with severity than the conditions required for exploitation.</p>
 <p>However, a weak individual correlation does not necessarily mean that a metric is unimportant. CVSS scores are calculated using combinations of these metrics, meaning their individual correlations may not fully capture their contributions to the overall score.</p>
 </div>
@@ -9624,7 +9669,7 @@ Summary Comparison:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="AI-Reflections">AI Reflections<a class="anchor-link" href="#AI-Reflections">¶</a></h2><p>a.
+<h3 id="AI-Reflections">AI Reflections<a class="anchor-link" href="#AI-Reflections">¶</a></h3><p>a.
 The model used was ChatGPT on thinking level high.</p>
 <p>i. Prompt: Here is how I cleaned/transformed this data: I downloaded a dataset containing all CVE records and restricted it to 2022–2025 due to data availability and the use of CVSS 3.x and 4.x formats. I parsed and flattened the JSON file of each CVE into a dictionary then I took the following entries: cveId, dataVersion, datePublished, product, vendor, cweId, attackComplexity, attackVector, availabilityImpact, baseScore, baseSeverity, confidentialityImpact, integrityImpact, privilegesRequired, scope, and userInteraction.
 I treated "", "NULL", "N/A", "NA", "UNKNOWN", and "NONE" as empty values. I replaced missing values for product and vendor with Python None. Missing values for availabilityImpact, confidentialityImpact, integrityImpact, privilegesRequired, and userInteraction were replaced with the string "None", while missing values for scope were replaced with "Unchanged".
