@@ -8525,7 +8525,7 @@ pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
     <span class="s2">"axes.titlecolor"</span><span class="p">:</span> <span class="s2">"#172b4d"</span><span class="p">,</span>
     <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span>
-    <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"semibold"</span><span class="p">,</span>
+    <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
     <span class="s2">"axes.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
     <span class="s2">"xtick.labelsize"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span>
     <span class="s2">"ytick.labelsize"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span>
@@ -8787,7 +8787,7 @@ Name: baseScore, dtype: float64</pre>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span><span class="si">}</span><span class="s2"> baseSeverity labels do not match baseScore. Please check the data and update if need."</span><span class="p">)</span>
     <span class="n">display</span><span class="p">(</span><span class="n">diff</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"calculatedSeverity"</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"calculatedSeverity"</span><span class="p">])</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"All baseSeverity labels match baseScore."</span><span class="p">)</span>
 
     <span class="n">summary_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"baseSeverity"</span><span class="p">)[</span><span class="s2">"baseScore"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">Records</span><span class="o">=</span><span class="s2">"count"</span><span class="p">)</span>
@@ -8906,13 +8906,6 @@ Name: baseScore, dtype: float64</pre>
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-</pre>
-</div>
-</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
@@ -9480,21 +9473,7 @@ K-Nearest Neighbors
    macro avg      0.944     0.884     0.902     24285
 weighted avg      0.969     0.968     0.968     24285
 
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/home/superexago/.local/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:455: OptimizeWarning: Unknown solver options: iprint
-  opt_res = optimize.minimize(
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Logistic Regression
+Logistic Regression
               precision    recall  f1-score   support
 
         None      0.090     1.000     0.164        12
@@ -9510,15 +9489,15 @@ weighted avg      0.890     0.852     0.863     24285
 Random Forest
               precision    recall  f1-score   support
 
-        None      0.625     0.833     0.714        12
-         Low      0.735     0.940     0.825      1036
-      Medium      0.973     0.966     0.970     12131
+        None      0.647     0.917     0.759        12
+         Low      0.710     0.943     0.810      1036
+      Medium      0.974     0.962     0.968     12131
         High      0.990     0.962     0.976      8720
-    Critical      0.975     0.992     0.983      2386
+    Critical      0.974     0.992     0.983      2386
 
-    accuracy                          0.966     24285
-   macro avg      0.860     0.939     0.894     24285
-weighted avg      0.969     0.966     0.967     24285
+    accuracy                          0.964     24285
+   macro avg      0.859     0.955     0.899     24285
+weighted avg      0.968     0.964     0.965     24285
 
 
 Summary Comparison:
@@ -9561,8 +9540,8 @@ Summary Comparison:
 <tr>
 <th>1</th>
 <td>Random Forest</td>
-<td>0.965946</td>
-<td>0.893509</td>
+<td>0.964175</td>
+<td>0.899053</td>
 </tr>
 <tr>
 <th>2</th>
