@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 style="text-align: center;"> CVE Trends and Characteristics Analysis (2022–2025)</h1>
-<p>Fall 2026 Data Science Projet
+<p>Fall 2026 Data Science Project
     <br/>
     Collaborators: Jason Pang, Jimmy Zhang, Neal Harricharan, Praneel Jakkampudi
     <br/>
@@ -7829,7 +7829,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Introduction">Introduction<a class="anchor-link" href="#Introduction">¶</a></h2><p>The CVE dataset contains a large amount of cybersecurity data including for most of the entries metrics relating to what kind of vulnerability it is, how the vulnerability is exploited, what it impacts, and the cvss severity score.</p>
-<p>The overall objective of this analysis is to investigate the distribution and structural trends within Common Vulnerabilities and Exposures (CVE) between 2022 and 2025. Throughout this tutorial, this report will uncovers trends across the years and visualizing what kinds of vulnerabilities and severities are most common.</p>
+<p>The overall objective of this analysis is to investigate the distribution and structural trends within Common Vulnerabilities and Exposures (CVE) between 2022 and 2025. Throughout this tutorial, this report uncovers across the multiple years and visualizes what kinds of vulnerabilities and severities are most common.</p>
 <p>Over this tutorial, we will be going through the Data Science Lifecycle as follows:</p>
 <ul>
 <li><a href="#data-collection">Data Collection</a></li>
@@ -9569,8 +9569,8 @@ Summary Comparison:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h4><p>Random Forest performed best with the highest F1 (0.873) and near-top accuracy (0.965). K-Nearest Neighbors was a close first in accuracy (0.966) but had a lower F1 (0.866), so Random Forest achieved the slightly better average performance across severity classes.</p>
-<p>The Decision Tree reached 0.839 accuracy and 0.808 F1, while Logistic Regression scored 0.862 accuracy but only 0.683 F1. This gap shows why accuracy alone is not enough: F1 weights each severity class equally, making it more informative when classes are imbalanced (like the None class has only 12 test records).</p>
+<h4 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h4><p>K-Nearest Neighbors performed best overall across the severity classes, achieving both the highest accuracy (0.968) and the highest macro F1 score (0.902). Random Forest was a close second across both metrics, with 0.964 accuracy and 0.899 macro F1, trailing KNN slightly due to lower precision on None (0.647) and Low (0.710).</p>
+<p>Decision Tree reached 0.833 accuracy and 0.820 macro F1, dragged down largely by weak precision on the Low severity class (0.341 precision, 0.496 F1). Meanwhile, Logistic Regression achieved slightly higher accuracy (0.852) but the lowest macro F1 (0.678), as it performed worst on both minority classes—scoring 0.164 F1 on None (0.090 precision) and 0.534 F1 on Low (0.376 precision). This gap shows why accuracy alone is not enough as macro F1 weights each severity class equally, making it more informative when classes are imbalanced (such as None having only 12 test records).</p>
 </div>
 </div>
 </div>
@@ -9725,7 +9725,7 @@ Yes, you should account for the distribution, particularly because your actual t
 The advice could right for the data considering the data is skewed and as such should be accounted for in the models that support it. However due to the nature of the data, very low severity vulnerabilities are less likely to be reported and the range of baseSeverity where medium includes 4.0-6.9 and critical is only 9.0-10.0 additionally more serve vulnerabilities are also more likely to be rarer as those are more likely to be caught during code review.</p>
 <p>b.
 I asked about data processing and it said to review further the entries with missing data. I found that there were three entries where the data was formatted based on CVSS 2.0 and were still valid records, so I replaced them with their CVSS 3.x version from the NIST website. I looked at some of the other cve records that had missing data and those were due to records being rejected or unused.</p>
-<p>I asked about the data being skewed towards higher ratings. I disagreed that there was a significant problem with it due to the data itself occurring as a result of unequal base ranges where medium is 4.0-6.9, high is 7.0-8.9, an critical is 9.0-10.0. Oversampling or undersampling training data could result in a worse model for KNN as it could make more rare vulnerability at the bottom and top range appear to often. Additionally KNN had the highest accuracy and F1 socre without needing to take into account the data being skewed.</p>
+<p>I asked about the data being skewed towards higher ratings. I disagreed that there was a significant problem with it due to the data itself occurring as a result of unequal base ranges where medium is 4.0-6.9, high is 7.0-8.9, an critical is 9.0-10.0. Oversampling or undersampling training data could result in a worse model for KNN as it could make more rare vulnerability at the bottom and top range appear to often. Additionally KNN had the highest accuracy and F1 score without needing to take into account the data being skewed.</p>
 </div>
 </div>
 </div>
